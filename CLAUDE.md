@@ -72,4 +72,4 @@ On first run against a fresh database, Hannah and Zoe are seeded with the defaul
 ## Conventions
 
 - Follow the uv-api repo (`/home/tom/code/uv-api`) as a reference for k8s manifests, CI workflows, and the shire deployment pattern
-- Ingress cert annotation: `cert-manager.io/issuer` — use `letsencrypt-test` for test, `letsencrypt-prod` for prod (these are namespace-scoped Issuers, not ClusterIssuers)
+- Routing: `k8s/overlays/{prod,test}/httproute.yaml` attaches to the shire's shared Gateway `public` (namespace `gateway`, `sectionName: https`). TLS ends at the Gateway with the `*.tjpeters.net` wildcard certificate, so there is no per-app Ingress or certificate
