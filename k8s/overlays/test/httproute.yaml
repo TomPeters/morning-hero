@@ -1,0 +1,17 @@
+# Served through the shared Gateway "public" (shire repo, gateway/), which
+# ends TLS with the *.tjpeters.net wildcard certificate.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: morning-hero
+spec:
+  parentRefs:
+    - name: public
+      namespace: gateway
+      sectionName: https
+  hostnames:
+    - morning-hero-test.tjpeters.net
+  rules:
+    - backendRefs:
+        - name: morning-hero
+          port: 80

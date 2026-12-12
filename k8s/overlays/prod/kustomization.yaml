@@ -4,6 +4,7 @@ namespace: prod
 resources:
 - ../../base
 - ingress.yaml
+- httproute.yaml
 - secrets.yaml
 images:
 - name: tjpcontainerregistry.azurecr.io/morning-hero
